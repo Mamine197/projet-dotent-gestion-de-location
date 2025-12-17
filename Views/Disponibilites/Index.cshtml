@@ -1,0 +1,56 @@
+@model IEnumerable<gestionlocation.Models.Disponibilite>
+
+@{
+    ViewData["Title"] = "Disponibilites";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Gestion des Disponibilités</h1>
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-plus-lg"></i> Nouvelle Période
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>@Html.DisplayNameFor(model => model.Vehicule)</th>
+                            <th>@Html.DisplayNameFor(model => model.DateDebut)</th>
+                            <th>@Html.DisplayNameFor(model => model.DateFin)</th>
+                            <th>@Html.DisplayNameFor(model => model.EstDisponible)</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                @foreach (var item in Model) {
+                        <tr>
+                            <td>@Html.DisplayFor(modelItem => item.Vehicule.Immatriculation)</td>
+                            <td>@Html.DisplayFor(modelItem => item.DateDebut)</td>
+                            <td>@Html.DisplayFor(modelItem => item.DateFin)</td>
+                            <td>
+                                @if (item.EstDisponible)
+                                {
+                                    <span class="badge bg-success">Disponible</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">Indisponible</span>
+                                }
+                            </td>
+                            <td class="text-end">
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Modifier</a>
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info">Détails</a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Supprimer</a>
+                            </td>
+                        </tr>
+                }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

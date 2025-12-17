@@ -1,0 +1,66 @@
+@model gestionlocation.Models.Vehicule
+
+@{
+    ViewData["Title"] = "Détails du véhicule";
+}
+
+<div class="container py-5">
+    <div class="row">
+        <div class="col-md-6">
+            <img src="https://source.unsplash.com/800x600/?car,@Model.Marque,@Model.Modele" class="img-fluid rounded shadow-lg mb-4" alt="@Model.Marque @Model.Modele" onerror="this.src='https://placehold.co/800x600?text=AutoLoc'">
+        </div>
+        <div class="col-md-6">
+            <div class="d-flex align-items-center mb-3">
+                <span class="badge bg-primary me-2">@Model.TypeVehicule?.Nom</span>
+                <h1 class="display-5 fw-bold mb-0">@Model.Marque @Model.Modele</h1>
+            </div>
+
+            <h2 class="text-primary fw-bold mb-4">@(Model.Tarif?.PrixJournalier.ToString("C2") ?? "N/A") <span class="text-muted fs-5 fw-normal">/ jour</span></h2>
+
+            <p class="lead text-muted mb-4">
+                Profitez d'une expérience de conduite exceptionnelle avec cette @Model.Marque @Model.Modele. Idéale pour vos déplacements professionnels ou vos escapades le week-end.
+            </p>
+
+            <div class="row g-3 mb-5">
+                <div class="col-6">
+                    <div class="p-3 border rounded bg-light">
+                        <small class="text-muted d-block uppercase">Année</small>
+                        <span class="fw-bold">@Model.Annee</span>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="p-3 border rounded bg-light">
+                        <small class="text-muted d-block uppercase">Kilométrage</small>
+                        <span class="fw-bold">@Model.Kilometrage km</span>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="p-3 border rounded bg-light">
+                        <small class="text-muted d-block uppercase">Immatriculation</small>
+                        <span class="fw-bold">@Model.Immatriculation</span>
+                    </div>
+                </div>
+                 <div class="col-6">
+                    <div class="p-3 border rounded bg-light">
+                        <small class="text-muted d-block uppercase">Disponibilité</small>
+                        @if(Model.Disponible)
+                        {
+                            <span class="fw-bold text-success">Disponible</span>
+                        }
+                        else
+                        {
+                             <span class="fw-bold text-danger">Indisponible</span>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-grid gap-2">
+                <button class="btn btn-primary btn-lg rounded-pill">
+                    <i class="bi bi-calendar-check me-2"></i> Réserver maintenant
+                </button>
+                <a asp-action="Index" class="btn btn-outline-secondary rounded-pill">Retour au catalogue</a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,55 @@
+@model gestionlocation.Models.Client
+
+@{
+    ViewData["Title"] = "Nouveau Client";
+}
+
+<div class="container py-4">
+    <h1>Nouveau Client</h1>
+    <hr />
+    <div class="row">
+        <div class="col-md-6">
+            <form asp-action="Create">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="mb-3">
+                    <label asp-for="Nom" class="form-label control-label"></label>
+                    <input asp-for="Nom" class="form-control" />
+                    <span asp-validation-for="Nom" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Prenom" class="form-label control-label"></label>
+                    <input asp-for="Prenom" class="form-control" />
+                    <span asp-validation-for="Prenom" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label control-label"></label>
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Telephone" class="form-label control-label"></label>
+                    <input asp-for="Telephone" class="form-control" />
+                    <span asp-validation-for="Telephone" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Adresse" class="form-label control-label"></label>
+                    <input asp-for="Adresse" class="form-control" />
+                    <span asp-validation-for="Adresse" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="DateNaissance" class="form-label control-label"></label>
+                    <input asp-for="DateNaissance" class="form-control" type="date" />
+                    <span asp-validation-for="DateNaissance" class="text-danger"></span>
+                </div>
+                <div class="mt-4">
+                    <input type="submit" value="Créer" class="btn btn-primary" />
+                    <a asp-action="Index" class="btn btn-secondary ms-2">Retour</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

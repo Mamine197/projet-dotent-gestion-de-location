@@ -1,0 +1,198 @@
+﻿@model gestionlocation.ViewModels.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Tableau de Bord";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="fw-bold">Tableau de Bord</h1>
+            <p class="text-muted">Vue d'ensemble de votre activité</p>
+        </div>
+        <a asp-controller="Locations" asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-plus-lg"></i> Nouvelle Location
+        </a>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h6 class="text-muted text-uppercase mb-2">Total Véhicules</h6>
+                    <div class="d-flex align-items-center">
+                        <div class="bg-primary bg-opacity-10 p-3 rounded me-3">
+                            <i class="bi bi-car-front text-primary fs-4"></i>
+                        </div>
+                        <h2 class="mb-0 fw-bold">@Model.TotalVehicules</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h6 class="text-muted text-uppercase mb-2">Disponibles</h6>
+                    <div class="d-flex align-items-center">
+                        <div class="bg-success bg-opacity-10 p-3 rounded me-3">
+                            <i class="bi bi-check-circle text-success fs-4"></i>
+                        </div>
+                        <h2 class="mb-0 fw-bold">@Model.VehiculesDisponibles</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h6 class="text-muted text-uppercase mb-2">Total Clients</h6>
+                    <div class="d-flex align-items-center">
+                        <div class="bg-info bg-opacity-10 p-3 rounded me-3">
+                            <i class="bi bi-people text-info fs-4"></i>
+                        </div>
+                        <h2 class="mb-0 fw-bold">@Model.TotalClients</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h6 class="text-muted text-uppercase mb-2">Chiffre d'Affaires</h6>
+                    <div class="d-flex align-items-center">
+                        <div class="bg-warning bg-opacity-10 p-3 rounded me-3">
+                            <i class="bi bi-currency-euro text-warning fs-4"></i>
+                        </div>
+                        <h2 class="mb-0 fw-bold">@Model.ChiffreAffaires.ToString("C0")</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Maintenance Alerts -->
+    @if (Model.VehiculesNeedingMaintenance > 0)
+    {
+        <div class="alert alert-warning shadow-sm mb-4" role="alert">
+            <div class="d-flex align-items-center">
+                <i class="bi bi-exclamation-triangle-fill fs-3 me-3"></i>
+                <div>
+                    <h5 class="alert-heading mb-1">Alertes d'Entretien</h5>
+                    <p class="mb-0"><strong>@Model.VehiculesNeedingMaintenance</strong> véhicule(s) nécessite(nt) un entretien</p>
+                </div>
+            </div>
+            <hr />
+            <div class="row g-3 mt-2">
+                @foreach (var vehicule in Model.VehiculesEntretienDu)
+                {
+                    var kmRestant = vehicule.ProchainEntretienKm - vehicule.Kilometrage;
+                    var isOverdue = kmRestant < 0;
+                    <div class="col-md-6">
+                        <div class="card border-0 @(isOverdue ? "bg-danger" : "bg-warning") bg-opacity-10">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h6 class="mb-1">@vehicule.Marque @vehicule.Modele</h6>
+                                        <p class="text-muted small mb-1">@vehicule.Immatriculation</p>
+                                        <p class="mb-0">
+                                            <strong>Kilométrage actuel:</strong> @vehicule.Kilometrage.ToString("N0") km<br />
+                                            <strong>Prochain entretien:</strong> @vehicule.ProchainEntretienKm?.ToString("N0") km
+                                        </p>
+                                    </div>
+                                    <span class="badge @(isOverdue ? "bg-danger" : "bg-warning")">
+                                        @if (isOverdue)
+                                        {
+                                            <text>En retard</text>
+                                        }
+                                        else
+                                        {
+                                            <text>@Math.Abs(kmRestant.Value) km restants</text>
+                                        }
+                                    </span>
+                                </div>
+                                <div class="mt-2">
+                                    <a asp-controller="Vehicules" asp-action="Edit" asp-route-id="@vehicule.Id" class="btn btn-sm btn-outline-dark">
+                                        <i class="bi bi-wrench"></i> Mettre à jour l'entretien
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+
+    <!-- Recent Activity Table -->
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-white py-3">
+            <h5 class="mb-0 fw-bold">Locations Récentes</h5>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Date</th>
+                            <th>Client</th>
+                            <th>Véhicule</th>
+                            <th>Statut</th>
+                            <th class="text-end">Montant</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.LocationsRecentres.Any())
+                        {
+                            @foreach (var item in Model.LocationsRecentres)
+                            {
+                                <tr>
+                                    <td>@item.CreeLe.ToString("dd/MM/yyyy")</td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="avatar-initials bg-light rounded-circle text-primary me-2 fw-bold" style="width:32px; height:32px; display:flex; align-items:center; justify-content:center;">
+                                                @(item.Client?.Nom?.Substring(0, 1) ?? "?")
+                                            </div>
+                                            @item.Client?.Nom @item.Client?.Prenom
+                                        </div>
+                                    </td>
+                                    <td>@item.Vehicule?.Marque @item.Vehicule?.Modele <span class="text-muted small">(@item.Vehicule?.Immatriculation)</span></td>
+                                    <td>
+                                        @if (item.Statut == "EnCours")
+                                        {
+                                            <span class="badge bg-primary bg-opacity-10 text-primary">En Cours</span>
+                                        }
+                                        else if (item.Statut == "Terminee")
+                                        {
+                                            <span class="badge bg-success bg-opacity-10 text-success">Terminée</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary bg-opacity-10 text-secondary">@item.Statut</span>
+                                        }
+                                    </td>
+                                    <td class="text-end fw-bold">@item.PrixTotal.ToString("C2")</td>
+                                    <td class="text-end">
+                                        <a asp-controller="Locations" asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-light">
+                                            <i class="bi bi-arrow-right"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="6" class="text-center py-4 text-muted">Aucune location récente</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="card-footer bg-white text-center py-3">
+            <a asp-controller="Locations" asp-action="Index" class="text-decoration-none fw-bold">Voir toutes les locations</a>
+        </div>
+    </div>
+</div>
